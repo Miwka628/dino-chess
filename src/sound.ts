@@ -4,10 +4,16 @@ let timer: number | undefined;
 let musicVolume = 0;
 let noteIndex = 0;
 const notes = [60,64,67,72,69,64,55,62,65,71,67,62,57,60,64,69,67,64,53,60,65,69,65,60];
+function openAudio() {
+  const Audio = window.AudioContext ?? (window as Window & {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
+  if (!Audio) return;
+  try {return context ??= new Audio();} catch {return undefined;}
+}
 function tone(midi:number, volume:number, duration:number, type:OscillatorType) {
   if (!volume) return;
-  const ctx = context ??= new AudioContext();
-  if (ctx.state === 'suspended') void ctx.resume();
+  const ctx = openAudio();
+  if (!ctx) return;
+  if (ctx.state === 'suspended') void ctx.resume().catch(()=>{});
   const t = ctx.currentTime;
   const oscillator = ctx.createOscillator(), gain = ctx.createGain();
   oscillator.type = type;
@@ -38,7 +44,7 @@ export function music(volume:number) {
   if (!musicVolume && timer !== undefined) {window.clearInterval(timer);timer=undefined;}
 }
 export function say(text:string, s:Settings) {
-  if (!('speechSynthesis' in window)) return false;
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return false;
   const lang = s.lang === 'ru' ? 'ru-RU' : 'en-US';
   const voice = window.speechSynthesis.getVoices().find(v => v.lang.replace('_','-').startsWith(lang.slice(0,2)));
   if (!voice) return false;
