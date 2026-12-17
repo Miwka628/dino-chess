@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Dino Chess",
+  "short_name": "Dino Chess",
+  "description": "Шахматы с Дино: уроки, задачи, приключения и партии с ботом.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1c1a",
+  "theme_color": "#0e1c1a",
+  "icons": [
+    {"src": "./icons/dino-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/dino-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/dino-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
